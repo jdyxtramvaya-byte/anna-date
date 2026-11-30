@@ -32,7 +32,8 @@ create table if not exists public.invitation_options (
   icon text not null default '✨',
   sort_order integer not null default 0,
   is_active boolean not null default true,
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+  unique (category, label)
 );
 
 create table if not exists public.invitation_responses (
