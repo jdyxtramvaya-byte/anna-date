@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d16">
+<title>Для Анны ❤️</title>
+<style>
+:root{--bg:#100d16;--panel:rgba(255,255,255,.075);--line:rgba(255,255,255,.13);--pink:#ff729e;--pink2:#ffabc2;--text:#fff8fb;--muted:#c9b9c3}
+*{box-sizing:border-box}html{min-height:100%;background:var(--bg)}
+body{margin:0;min-height:100vh;color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% 0%,#422235 0%,#211522 37%,#100d16 76%);overflow-x:hidden}
+button,input,select{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+main{width:min(100% - 32px,620px);min-height:100svh;margin:auto;display:flex;align-items:center;justify-content:center;padding:34px 0;position:relative;z-index:2}
+.card{width:100%;padding:clamp(24px,6vw,46px);border:1px solid var(--line);border-radius:30px;background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.035));box-shadow:0 24px 90px #0007;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);text-align:center;animation:appear .65s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--pink2);font-weight:700}
+h1{font-size:clamp(32px,8vw,52px);line-height:1.08;letter-spacing:-.045em;margin:20px 0 14px}h2{font-size:clamp(25px,6vw,36px);line-height:1.15;letter-spacing:-.035em;margin:16px 0}
+p{color:var(--muted);line-height:1.65;margin:0 auto 22px;max-width:440px}.heart{font-size:42px;display:inline-block;filter:drop-shadow(0 5px 18px #ff729e55);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{transform:scale(1.13)}}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px;min-height:58px;position:relative}
+.btn{border:1px solid var(--line);border-radius:16px;padding:15px 23px;font-weight:750;transition:transform .2s,background .2s,box-shadow .2s;min-height:54px}.btn:active{transform:scale(.97)}
+.primary{background:linear-gradient(135deg,#ff8eaf,#ed527f);color:#28101a;border:0;box-shadow:0 10px 30px #f15a8950}.secondary{background:rgba(255,255,255,.08);color:var(--text)}
+.runaway{position:relative;transition:left .2s ease,top .2s ease,transform .2s}.note{font-size:13px;color:#a994a0;margin-top:22px}
+.step{display:none}.step.active{display:block;animation:appear .45s ease both}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0}
+.choice{padding:16px 12px;border:1px solid var(--line);border-radius:17px;background:rgba(255,255,255,.055);color:var(--text);text-align:left;min-height:64px;transition:.2s}
+.choice.selected{border-color:var(--pink);background:rgba(255,114,158,.16);box-shadow:inset 0 0 0 1px #ff729e55}
+.choice small{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+.field{width:100%;padding:15px 16px;border-radius:15px;border:1px solid var(--line);background:#ffffff0d;color:white;outline:none;margin:8px 0 18px;color-scheme:dark}
+.field:focus{border-color:var(--pink)}label{display:block;text-align:left;color:var(--pink2);font-size:13px;font-weight:700;margin:14px 0 4px}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:28px}.nav .btn{flex:1}
+.progress{height:3px;background:#ffffff17;border-radius:10px;margin:0 0 28px;overflow:hidden}.progress span{display:block;height:100%;width:20%;background:linear-gradient(90deg,var(--pink),#ffd2df);transition:width .3s}
+.summary{background:#ffffff0a;border:1px solid var(--line);border-radius:18px;padding:18px;text-align:left;margin:20px 0}
+.summary div{padding:8px 0;color:var(--muted);border-bottom:1px solid #ffffff12}.summary div:last-child{border:0}.summary b{color:white;display:block;font-size:12px;margin-bottom:3px}
+.final-title{font-size:clamp(34px,8vw,54px)}.signature{color:var(--pink2);font-size:14px;margin-top:24px}
+.floating{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}.particle{position:absolute;bottom:-40px;color:#ff8eaf;opacity:0;animation:floatUp linear forwards;text-shadow:0 0 16px #ff729e88}
+@keyframes floatUp{0%{transform:translateY(0) rotate(0) scale(.6);opacity:0}15%{opacity:.8}100%{transform:translateY(-110vh) rotate(35deg) scale(1.3);opacity:0}}
+.toast{min-height:24px;color:var(--pink2);font-size:13px;margin-top:14px}
+@media(max-width:440px){.choices{grid-template-columns:1fr}.card{border-radius:24px}.actions{gap:9px}.btn{padding:14px 17px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="floating" id="floating"></div><main><section class="card">
+<div class="eyebrow">личное приглашение</div>
+<div class="step active" id="s0"><div class="heart">♥</div><h1>Анна, у меня к тебе один вопрос…</h1>
+<p>Я тут подумал, что нам определённо нужно ещё одно свидание. И, желательно, не последнее 😉</p><h2>Пойдёшь со мной?</h2>
+<div class="actions" id="arena"><button class="btn primary" id="yes">Конечно ❤️</button><button class="btn secondary runaway" id="no">Нет 🙃</button></div>
+<div class="toast" id="tease" aria-live="polite"></div><div class="note">P.S. Один из вариантов ответа сегодня очень стеснительный.</div></div>
+<div class="step" id="s1"><div class="progress"><span style="width:25%"></span></div><div class="eyebrow">этап 1 из 3</div><h2>Когда увидимся?</h2><p>Дату выбираешь ты. Я подстроюсь и постараюсь освободить этот день.</p>
+<label for="date">Выбери удобную дату</label><input class="field" id="date" type="date"><label for="time">И примерное время</label>
+<select class="field" id="time"><option value="">Пока не решила</option><option>Днём</option><option>Вечером</option><option>После работы</option><option>Как получится</option></select>
+<div class="nav"><button class="btn secondary" data-back="0">Назад</button><button class="btn primary" data-next="2">Дальше →</button></div></div>
+<div class="step" id="s2"><div class="progress"><span style="width:50%"></span></div><div class="eyebrow">этап 2 из 3</div><h2>А место — мой секрет 🤫</h2><p>Я кое-что придумаю. От тебя требуется только выбрать, какой вариант тебе ближе.</p>
+<div class="choices" id="placeChoices"><button class="choice selected" data-value="Сюрприз от тебя">🎁 <b>Сюрприз</b><small>Доверюсь твоему вкусу</small></button><button class="choice" data-value="Уютное место">☕ <b>Уютное место</b><small>Посидеть и поболтать</small></button><button class="choice" data-value="Прогулка и что-нибудь вкусное">🌙 <b>Прогулка</b><small>А дальше решим по настроению</small></button><button class="choice" data-value="Выберем вместе">✨ <b>Выберем вместе</b><small>Главное — компания</small></button></div>
+<div class="nav"><button class="btn secondary" data-back="1">Назад</button><button class="btn primary" data-next="3">Дальше →</button></div></div>
+<div class="step" id="s3"><div class="progress"><span style="width:75%"></span></div><div class="eyebrow">этап 3 из 3</div><h2>Какое настроение берём с собой?</h2><p>Можно выбрать сразу несколько. Или оставить всё на волю момента.</p>
+<div class="choices" id="moodChoices"><button class="choice selected" data-value="Микс всего">💫 <b>Микс всего</b><small>Немного романтики, юмора и уюта</small></button><button class="choice" data-value="Больше романтики">❤️ <b>Больше романтики</b><small>Взгляды, объятия и поцелуи</small></button><button class="choice" data-value="Больше веселья">😁 <b>Больше веселья</b><small>Смеяться и дурачиться</small></button><button class="choice" data-value="Уютный вечер">🕯️ <b>Уютный вечер</b><small>Без спешки и планов</small></button></div>
+<div class="nav"><button class="btn secondary" data-back="2">Назад</button><button class="btn primary" id="review">Посмотреть приглашение →</button></div></div>
+<div class="step" id="s4"><div class="progress"><span style="width:100%"></span></div><div class="eyebrow">кажется, всё решено</div><h2>Наши планы ❤️</h2><div class="summary" id="summary"></div><p>Если всё подходит — подтверди. Если захочешь что-то поменять, можно вернуться назад.</p>
+<div class="nav"><button class="btn secondary" data-back="3">Изменить</button><button class="btn primary" id="confirm">Подтверждаю ❤️</button></div></div>
+<div class="step" id="s5"><div class="heart">♥</div><div class="eyebrow">для нас двоих</div><h1 class="final-title">Тогда это свидание — наше ❤️</h1>
+<p>Анна, я не обещаю идеальный сценарий. Но обещаю своё внимание, хорошее настроение и желание сделать этот вечер особенным.</p><p>А самое приятное в этом плане — что рядом будешь ты.</p>
+<div class="summary" id="finalSummary"></div><button class="btn primary" id="copy">Скопировать наши планы</button><div class="signature">С нетерпением жду встречи. ❤️</div></div>
+</section></main>
+<script>
+const steps=[...document.querySelectorAll('.step')];let place='Сюрприз от тебя',mood='Микс всего',noCount=0;
+const phrases=['Кажется, кнопка не согласна 😏','Анна, ну дай мне шанс!','Она сегодня очень неуловимая 🙈','Может, всё-таки выберешь «Конечно»?','Так, кнопка явно что-то задумала ❤️','Я воспринимаю это как сложный флирт 😄'];
+function show(n){steps.forEach((s,i)=>s.classList.toggle('active',i===n));window.scrollTo({top:0,behavior:'smooth'});if(n===4)renderSummary();}
+function moveNo(){const b=document.getElementById('no'),arena=document.getElementById('arena'),r=arena.getBoundingClientRect();const maxX=Math.max(0,Math.min(190,r.width-b.offsetWidth)),maxY=45;b.style.position='absolute';b.style.left=(Math.random()*maxX)+'px';b.style.top=(Math.random()*maxY-8)+'px';noCount++;document.getElementById('tease').textContent=phrases[Math.min(noCount-1,phrases.length-1)];b.textContent=noCount>3?'Не поймать 😜':'Нет 🙃';}
+const no=document.getElementById('no');no.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')moveNo()});no.addEventListener('touchstart',e=>{e.preventDefault();moveNo()},{passive:false});no.addEventListener('click',e=>{e.preventDefault();moveNo()});
+document.getElementById('yes').onclick=()=>show(1);
+document.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>{if(b.dataset.next==='2'&&!document.getElementById('date').value){document.getElementById('date').focus();return;}show(Number(b.dataset.next));});
+document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>show(Number(b.dataset.back)));
+function setupChoices(id,callback){document.querySelectorAll('#'+id+' .choice').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' .choice').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');callback(b.dataset.value);});}
+setupChoices('placeChoices',v=>place=v);setupChoices('moodChoices',v=>mood=v);
+function dateText(){const v=document.getElementById('date').value;if(!v)return 'Дата пока не выбрана';return new Date(v+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});}
+function details(){return{date:dateText(),time:document.getElementById('time').value||'Обсудим вместе',place,mood};}
+function renderSummary(){const d=details();document.getElementById('summary').innerHTML='<div><b>ДАТА</b>'+d.date+'</div><div><b>ВРЕМЯ</b>'+d.time+'</div><div><b>МЕСТО</b>'+d.place+'</div><div><b>НАСТРОЕНИЕ</b>'+d.mood+'</div>';}
+document.getElementById('review').onclick=()=>show(4);
+document.getElementById('confirm').onclick=()=>{const d=details();document.getElementById('finalSummary').innerHTML='<div><b>КОГДА</b>'+d.date+' · '+d.time+'</div><div><b>ГДЕ</b>'+d.place+'</div><div><b>НАСТРОЕНИЕ</b>'+d.mood+'</div>';show(5);for(let i=0;i<24;i++)setTimeout(heart,i*100);};
+function heart(){const el=document.createElement('span');el.className='particle';el.textContent=Math.random()>.35?'♥':'✦';el.style.left=Math.random()*100+'%';el.style.fontSize=(12+Math.random()*22)+'px';el.style.animationDuration=(5+Math.random()*5)+'s';document.getElementById('floating').appendChild(el);setTimeout(()=>el.remove(),10500);}
+setInterval(()=>{if(document.getElementById('s5').classList.contains('active'))heart();},650);
+document.getElementById('copy').onclick=async()=>{const d=details();const t='Наше свидание ❤️\nДата: '+d.date+'\nВремя: '+d.time+'\nМесто: '+d.place+'\nНастроение: '+d.mood;try{await navigator.clipboard.writeText(t);document.getElementById('copy').textContent='Скопировано ❤️';}catch{document.getElementById('copy').textContent='Не удалось скопировать';}};
+</script></body></html>
