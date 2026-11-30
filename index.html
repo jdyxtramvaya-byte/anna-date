@@ -94,26 +94,33 @@ function applySettings(rows){
  const map={eyebrow:'eyebrow',opening_title:'openingTitle',opening_text:'openingText',question:'question',date_title:'dateTitle',date_text:'dateText',place_title:'placeTitle',place_text:'placeText',mood_title:'moodTitle',mood_text:'moodText',final_title:'finalTitle',final_text:'finalText',final_extra:'finalExtra',signature:'signature'};
  Object.entries(map).forEach(([key,id])=>{if(values[key]!=null)document.getElementById(id).textContent=values[key];});
 }
+const defaultOptions=[
+ {category:'time',label:'Днём',icon:'☀️'},{category:'time',label:'Вечером',icon:'🌙'},{category:'time',label:'После работы',icon:'🕰️'},{category:'time',label:'Как получится',icon:'✨'},
+ {category:'place',label:'Сюрприз',description:'Доверюсь твоему вкусу',icon:'🎁'},{category:'place',label:'Уютное место',description:'Посидеть и поболтать',icon:'☕'},{category:'place',label:'Прогулка',description:'А дальше решим по настроению',icon:'🌙'},{category:'place',label:'Выберем вместе',description:'Главное — компания',icon:'✨'},
+ {category:'mood',label:'Микс всего',description:'Немного романтики, юмора и уюта',icon:'💫'},{category:'mood',label:'Больше романтики',description:'Взгляды, объятия и поцелуи',icon:'❤️'},{category:'mood',label:'Больше веселья',description:'Смеяться и дурачиться',icon:'😁'},{category:'mood',label:'Уютный вечер',description:'Без спешки и планов',icon:'🕯️'}
+];
+function applyOptions(options){
+ const times=options.filter(x=>x.category==='time');const select=document.getElementById('time');select.replaceChildren();
+ const undecided=document.createElement('option');undecided.value='';undecided.textContent='Пока не решила';select.append(undecided);
+ times.forEach(x=>{const option=document.createElement('option');option.value=x.label;option.textContent=x.label;select.append(option);});
+ renderOptions('placeChoices',options.filter(x=>x.category==='place'),'place');
+ renderOptions('moodChoices',options.filter(x=>x.category==='mood'),'mood');
+}
 async function loadPublicConfig(){
- if(!db)return;
- const [{data:options},{data:settings}]=await Promise.all([
+ if(!db){applyOptions(defaultOptions);return;}
+ const [{data:options,error:optionsError},{data:settings,error:settingsError}]=await Promise.all([
   db.from('invitation_options').select('category,label,description,icon,sort_order').eq('is_active',true).order('sort_order'),
   db.from('invitation_settings').select('setting_key,setting_value')
  ]);
- if(options){
-  const times=options.filter(x=>x.category==='time');const select=document.getElementById('time');select.replaceChildren();
-  const undecided=document.createElement('option');undecided.value='';undecided.textContent='Пока не решила';select.append(undecided);
-  times.forEach(x=>{const option=document.createElement('option');option.value=x.label;option.textContent=x.label;select.append(option);});
-  renderOptions('placeChoices',options.filter(x=>x.category==='place'),'place');
-  renderOptions('moodChoices',options.filter(x=>x.category==='mood'),'mood');
- }
- if(settings)applySettings(settings);
+ applyOptions(!optionsError&&options?options:defaultOptions);
+ if(!settingsError&&settings)applySettings(settings);
 }
+applyOptions(defaultOptions);
 loadPublicConfig();
 
 function dateText(){const v=document.getElementById('date').value;if(!v)return 'Дата пока не выбрана';return new Date(v+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});}
 function details(){return{date:dateText(),time:document.getElementById('time').value||'Обсудим вместе',place,mood};}
-function renderSummary(){const d=details();document.getElementById('summary').innerHTML='<div><b>ДАТА</b>'+d.date+'</div><div><b>ВРЕМЯ</b>'+d.time+'</div><div><b>МЕСТО</b>'+d.place+'</div><div><b>НАСТРОЕНИЕ</b>'+d.mood+'</div>';}
+function renderSummary(){const d=details();const safe=s=>String(s).replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]));document.getElementById('summary').innerHTML='<div><b>ДАТА</b>'+safe(d.date)+'</div><div><b>ВРЕМЯ</b>'+safe(d.time)+'</div><div><b>МЕСТО</b>'+safe(d.place)+'</div><div><b>НАСТРОЕНИЕ</b>'+safe(d.mood)+'</div>';}
 document.getElementById('review').onclick=()=>show(4);
 document.getElementById('confirm').onclick=async()=>{const d=details();const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));document.getElementById('finalSummary').innerHTML='<div><b>КОГДА</b>'+safe(d.date)+' · '+safe(d.time)+'</div><div><b>ГДЕ</b>'+safe(d.place)+'</div><div><b>НАСТРОЕНИЕ</b>'+safe(d.mood)+'</div>';show(5);for(let i=0;i<24;i++)setTimeout(heart,i*100);const status=document.getElementById('saveStatus');if(!db){status.textContent='Сохранение ещё не подключено.';return;}status.textContent='Сохраняю твой ответ…';const dateValue=document.getElementById('date').value;const {error}=await db.from('invitation_responses').insert({meeting_date:dateValue,meeting_time:d.time,place:d.place,mood:d.mood});status.textContent=error?'Не удалось сохранить ответ. Попробуй ещё раз или сообщи Богдану.':'Твой ответ сохранён ❤️';};
 function heart(){const el=document.createElement('span');el.className='particle';el.textContent=Math.random()>.35?'♥':'✦';el.style.left=Math.random()*100+'%';el.style.fontSize=(12+Math.random()*22)+'px';el.style.animationDuration=(5+Math.random()*5)+'s';document.getElementById('floating').appendChild(el);setTimeout(()=>el.remove(),10500);}
