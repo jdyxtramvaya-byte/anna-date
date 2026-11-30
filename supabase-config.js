@@ -1,6 +1,5 @@
-// Заполни после создания проекта Supabase.
-// Эти два значения можно безопасно использовать в браузере при правильно настроенных RLS-политиках.
+// Публичные параметры Supabase. Publishable key предназначен для использования в браузере.
 window.APP_CONFIG = {
-  SUPABASE_URL: "https://YOUR-PROJECT.supabase.co",
-  SUPABASE_ANON_KEY: "YOUR_SUPABASE_ANON_KEY"
+  SUPABASE_URL: "https://nwqqvbdkiwrpimnnxfxb.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_GykRokTbQjrOdX1kbWj0aQ_g0g7qtqX"
 };
