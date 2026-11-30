@@ -42,28 +42,30 @@ p{color:var(--muted);line-height:1.65;margin:0 auto 22px;max-width:440px}.heart{
 </head>
 <body>
 <div class="floating" id="floating"></div><main><section class="card">
-<div class="eyebrow">личное приглашение</div>
-<div class="step active" id="s0"><div class="heart">♥</div><h1>Солнышко, у меня к тебе один вопрос…</h1>
-<p>Я тут подумал, что нам определённо нужно ещё одно свидание. И, желательно, не последнее 😉</p><h2>Пойдёшь со мной?</h2>
+<div class="eyebrow" id="eyebrow">личное приглашение</div>
+<div class="step active" id="s0"><div class="heart">♥</div><h1 id="openingTitle">Солнышко, у меня к тебе один вопрос…</h1>
+<p id="openingText">Я тут подумал, что нам определённо нужно ещё одно свидание. И, желательно, не последнее 😉</p><h2 id="question">Пойдёшь со мной?</h2>
 <div class="actions" id="arena"><button class="btn primary" id="yes">Конечно ❤️</button><button class="btn secondary runaway" id="no">Нет 🙃</button></div>
 <div class="toast" id="tease" aria-live="polite"></div><div class="note">P.S. Один из вариантов ответа сегодня очень стеснительный.</div></div>
-<div class="step" id="s1"><div class="progress"><span style="width:25%"></span></div><div class="eyebrow">этап 1 из 3</div><h2>Когда увидимся?</h2><p>Дату выбираешь ты. Я подстроюсь и постараюсь освободить этот день.</p>
+<div class="step" id="s1"><div class="progress"><span style="width:25%"></span></div><div class="eyebrow">этап 1 из 3</div><h2 id="dateTitle">Когда увидимся?</h2><p id="dateText">Дату выбираешь ты. Я подстроюсь и постараюсь освободить этот день.</p>
 <label for="date">Выбери удобную дату</label><input class="field" id="date" type="date"><label for="time">И примерное время</label>
-<select class="field" id="time"><option value="">Пока не решила</option><option>Днём</option><option>Вечером</option><option>После работы</option><option>Как получится</option></select>
+<select class="field" id="time"><option value="">Пока не решила</option></select>
 <div class="nav"><button class="btn secondary" data-back="0">Назад</button><button class="btn primary" data-next="2">Дальше →</button></div></div>
-<div class="step" id="s2"><div class="progress"><span style="width:50%"></span></div><div class="eyebrow">этап 2 из 3</div><h2>А место — мой секрет 🤫</h2><p>Я кое-что придумаю. От тебя требуется только выбрать, какой вариант тебе ближе.</p>
-<div class="choices" id="placeChoices"><button class="choice selected" data-value="Сюрприз от тебя">🎁 <b>Сюрприз</b><small>Доверюсь твоему вкусу</small></button><button class="choice" data-value="Уютное место">☕ <b>Уютное место</b><small>Посидеть и поболтать</small></button><button class="choice" data-value="Прогулка и что-нибудь вкусное">🌙 <b>Прогулка</b><small>А дальше решим по настроению</small></button><button class="choice" data-value="Выберем вместе">✨ <b>Выберем вместе</b><small>Главное — компания</small></button></div>
+<div class="step" id="s2"><div class="progress"><span style="width:50%"></span></div><div class="eyebrow">этап 2 из 3</div><h2 id="placeTitle">А место — мой секрет 🤫</h2><p id="placeText">Я кое-что придумаю. От тебя требуется только выбрать, какой вариант тебе ближе.</p>
+<div class="choices" id="placeChoices"></div>
 <div class="nav"><button class="btn secondary" data-back="1">Назад</button><button class="btn primary" data-next="3">Дальше →</button></div></div>
-<div class="step" id="s3"><div class="progress"><span style="width:75%"></span></div><div class="eyebrow">этап 3 из 3</div><h2>Какое настроение берём с собой?</h2><p>Можно выбрать сразу несколько. Или оставить всё на волю момента.</p>
-<div class="choices" id="moodChoices"><button class="choice selected" data-value="Микс всего">💫 <b>Микс всего</b><small>Немного романтики, юмора и уюта</small></button><button class="choice" data-value="Больше романтики">❤️ <b>Больше романтики</b><small>Взгляды, объятия и поцелуи</small></button><button class="choice" data-value="Больше веселья">😁 <b>Больше веселья</b><small>Смеяться и дурачиться</small></button><button class="choice" data-value="Уютный вечер">🕯️ <b>Уютный вечер</b><small>Без спешки и планов</small></button></div>
+<div class="step" id="s3"><div class="progress"><span style="width:75%"></span></div><div class="eyebrow">этап 3 из 3</div><h2 id="moodTitle">Какое настроение берём с собой?</h2><p id="moodText">Можно выбрать сразу несколько. Или оставить всё на волю момента.</p>
+<div class="choices" id="moodChoices"></div>
 <div class="nav"><button class="btn secondary" data-back="2">Назад</button><button class="btn primary" id="review">Посмотреть приглашение →</button></div></div>
 <div class="step" id="s4"><div class="progress"><span style="width:100%"></span></div><div class="eyebrow">кажется, всё решено</div><h2>Наши планы ❤️</h2><div class="summary" id="summary"></div><p>Если всё подходит — подтверди. Если захочешь что-то поменять, можно вернуться назад.</p>
 <div class="nav"><button class="btn secondary" data-back="3">Изменить</button><button class="btn primary" id="confirm">Подтверждаю ❤️</button></div></div>
-<div class="step" id="s5"><div class="heart">♥</div><div class="eyebrow">для нас двоих</div><h1 class="final-title">Тогда это свидание — наше ❤️</h1>
-<p>Родная, я не обещаю идеальный сценарий. Но обещаю своё внимание, хорошее настроение и желание сделать этот вечер особенным.</p><p>А самое приятное в этом плане — что рядом будешь ты.</p>
-<div class="summary" id="finalSummary"></div><button class="btn primary" id="copy">Скопировать наши планы</button><div class="signature">С нетерпением жду встречи. ❤️</div></div>
+<div class="step" id="s5"><div class="heart">♥</div><div class="eyebrow">для нас двоих</div><h1 class="final-title" id="finalTitle">Тогда это свидание — наше ❤️</h1>
+<p id="finalText">Родная, я не обещаю идеальный сценарий. Но обещаю своё внимание, хорошее настроение и желание сделать этот вечер особенным.</p><p id="finalExtra">А самое приятное в этом плане — что рядом будешь ты.</p>
+<div class="summary" id="finalSummary"></div><div class="toast" id="saveStatus" aria-live="polite"></div><button class="btn primary" id="copy">Скопировать наши планы</button><div class="signature" id="signature">С нетерпением жду встречи. ❤️</div></div>
 </section></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script>
 <script>
+const cfg=window.APP_CONFIG||{};const supabaseReady=!!(window.supabase&&cfg.SUPABASE_URL&&!cfg.SUPABASE_URL.includes("YOUR-PROJECT")&&cfg.SUPABASE_ANON_KEY&&!cfg.SUPABASE_ANON_KEY.includes("YOUR_"));const db=supabaseReady?window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY):null;
 const steps=[...document.querySelectorAll('.step')];let place='Сюрприз от тебя',mood='Микс всего',noCount=0;
 const phrases=['Кажется, кнопка не согласна 😏','Ну дай мне шанс, солнышко!','Она сегодня очень неуловимая 🙈','Может, всё-таки выберешь «Конечно»?','Так, кнопка явно что-то задумала ❤️','Я воспринимаю это как сложный флирт 😄'];
 function show(n){steps.forEach((s,i)=>s.classList.toggle('active',i===n));window.scrollTo({top:0,behavior:'smooth'});if(n===4)renderSummary();}
@@ -73,12 +75,47 @@ document.getElementById('yes').onclick=()=>show(1);
 document.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>{if(b.dataset.next==='2'&&!document.getElementById('date').value){document.getElementById('date').focus();return;}show(Number(b.dataset.next));});
 document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>show(Number(b.dataset.back)));
 function setupChoices(id,callback){document.querySelectorAll('#'+id+' .choice').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' .choice').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');callback(b.dataset.value);});}
-setupChoices('placeChoices',v=>place=v);setupChoices('moodChoices',v=>mood=v);
+
+function renderOptions(containerId,items,category){
+ const root=document.getElementById(containerId);root.replaceChildren();
+ items.forEach((item,index)=>{
+  const button=document.createElement('button');button.className='choice'+(index===0?' selected':'');button.dataset.value=item.label;
+  const icon=document.createElement('span');icon.textContent=(item.icon||'✨')+' ';
+  const title=document.createElement('b');title.textContent=item.label;
+  const description=document.createElement('small');description.textContent=item.description||'';
+  button.append(icon,title,description);
+  button.onclick=()=>{root.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));button.classList.add('selected');if(category==='place')place=item.label;else mood=item.label;};
+  root.appendChild(button);
+ });
+ if(items.length){if(category==='place')place=items[0].label;else mood=items[0].label;}
+}
+function applySettings(rows){
+ const values=Object.fromEntries(rows.map(x=>[x.setting_key,x.setting_value]));
+ const map={eyebrow:'eyebrow',opening_title:'openingTitle',opening_text:'openingText',question:'question',date_title:'dateTitle',date_text:'dateText',place_title:'placeTitle',place_text:'placeText',mood_title:'moodTitle',mood_text:'moodText',final_title:'finalTitle',final_text:'finalText',final_extra:'finalExtra',signature:'signature'};
+ Object.entries(map).forEach(([key,id])=>{if(values[key]!=null)document.getElementById(id).textContent=values[key];});
+}
+async function loadPublicConfig(){
+ if(!db)return;
+ const [{data:options},{data:settings}]=await Promise.all([
+  db.from('invitation_options').select('category,label,description,icon,sort_order').eq('is_active',true).order('sort_order'),
+  db.from('invitation_settings').select('setting_key,setting_value')
+ ]);
+ if(options){
+  const times=options.filter(x=>x.category==='time');const select=document.getElementById('time');select.replaceChildren();
+  const undecided=document.createElement('option');undecided.value='';undecided.textContent='Пока не решила';select.append(undecided);
+  times.forEach(x=>{const option=document.createElement('option');option.value=x.label;option.textContent=x.label;select.append(option);});
+  renderOptions('placeChoices',options.filter(x=>x.category==='place'),'place');
+  renderOptions('moodChoices',options.filter(x=>x.category==='mood'),'mood');
+ }
+ if(settings)applySettings(settings);
+}
+loadPublicConfig();
+
 function dateText(){const v=document.getElementById('date').value;if(!v)return 'Дата пока не выбрана';return new Date(v+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});}
 function details(){return{date:dateText(),time:document.getElementById('time').value||'Обсудим вместе',place,mood};}
 function renderSummary(){const d=details();document.getElementById('summary').innerHTML='<div><b>ДАТА</b>'+d.date+'</div><div><b>ВРЕМЯ</b>'+d.time+'</div><div><b>МЕСТО</b>'+d.place+'</div><div><b>НАСТРОЕНИЕ</b>'+d.mood+'</div>';}
 document.getElementById('review').onclick=()=>show(4);
-document.getElementById('confirm').onclick=()=>{const d=details();document.getElementById('finalSummary').innerHTML='<div><b>КОГДА</b>'+d.date+' · '+d.time+'</div><div><b>ГДЕ</b>'+d.place+'</div><div><b>НАСТРОЕНИЕ</b>'+d.mood+'</div>';show(5);for(let i=0;i<24;i++)setTimeout(heart,i*100);};
+document.getElementById('confirm').onclick=async()=>{const d=details();const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));document.getElementById('finalSummary').innerHTML='<div><b>КОГДА</b>'+safe(d.date)+' · '+safe(d.time)+'</div><div><b>ГДЕ</b>'+safe(d.place)+'</div><div><b>НАСТРОЕНИЕ</b>'+safe(d.mood)+'</div>';show(5);for(let i=0;i<24;i++)setTimeout(heart,i*100);const status=document.getElementById('saveStatus');if(!db){status.textContent='Сохранение ещё не подключено.';return;}status.textContent='Сохраняю твой ответ…';const dateValue=document.getElementById('date').value;const {error}=await db.from('invitation_responses').insert({meeting_date:dateValue,meeting_time:d.time,place:d.place,mood:d.mood});status.textContent=error?'Не удалось сохранить ответ. Попробуй ещё раз или сообщи Богдану.':'Твой ответ сохранён ❤️';};
 function heart(){const el=document.createElement('span');el.className='particle';el.textContent=Math.random()>.35?'♥':'✦';el.style.left=Math.random()*100+'%';el.style.fontSize=(12+Math.random()*22)+'px';el.style.animationDuration=(5+Math.random()*5)+'s';document.getElementById('floating').appendChild(el);setTimeout(()=>el.remove(),10500);}
 setInterval(()=>{if(document.getElementById('s5').classList.contains('active'))heart();},650);
 document.getElementById('copy').onclick=async()=>{const d=details();const t='Наше свидание ❤️\nДата: '+d.date+'\nВремя: '+d.time+'\nМесто: '+d.place+'\nНастроение: '+d.mood;try{await navigator.clipboard.writeText(t);document.getElementById('copy').textContent='Скопировано ❤️';}catch{document.getElementById('copy').textContent='Не удалось скопировать';}};
