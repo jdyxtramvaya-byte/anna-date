@@ -45,14 +45,17 @@
     document.querySelectorAll("[data-toggle]").forEach(b=>b.onclick=()=>toggleOption(b.dataset.toggle));
     document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deleteOption(b.dataset.delete));
   }
-  async function editOption(id) {
+  function editOption(id) {
     const o=options.find(x=>x.id===id); if(!o)return;
-    const label=prompt("Название варианта:",o.label); if(label===null)return;
-    const description=prompt("Описание:",o.description||""); if(description===null)return;
-    const icon=prompt("Иконка:",o.icon||"✨"); if(icon===null)return;
-    const {error}=await db.from("invitation_options").update({label:label.trim(),description:description.trim(),icon:icon.trim()}).eq("id",id);
-    $("optionStatus").textContent=error?error.message:"Вариант обновлён."; await loadOptions();
+    $("editingId").value=o.id;$("category").value=o.category;$("label").value=o.label;
+    $("description").value=o.description||"";$("icon").value=o.icon||"✨";
+    $("addOption").textContent="Сохранить изменения";$("cancelEdit").classList.remove("hidden");
+    $("optionStatus").textContent="Редактирование варианта: "+o.label;$("label").focus();
   }
+  $("cancelEdit").onclick=()=>{
+    $("editingId").value="";$("label").value="";$("description").value="";$("icon").value="✨";
+    $("addOption").textContent="Добавить вариант";$("cancelEdit").classList.add("hidden");$("optionStatus").textContent="";
+  };
   async function toggleOption(id) {
     const o=options.find(x=>x.id===id); if(!o)return;
     const {error}=await db.from("invitation_options").update({is_active:!o.is_active}).eq("id",id);
@@ -66,10 +69,13 @@
   $("addOption").onclick=async()=>{
     const label=$("label").value.trim(); if(!label){$("optionStatus").textContent="Укажи название.";return;}
     const category=$("category").value;
-    const sort_order=options.filter(o=>o.category===category).length+1;
-    const {error}=await db.from("invitation_options").insert({category,label,description:$("description").value.trim(),icon:$("icon").value.trim()||"✨",sort_order});
-    $("optionStatus").textContent=error?error.message:"Вариант добавлен.";
-    if(!error){$("label").value="";$("description").value="";await loadOptions();}
+    const values={category,label,description:$("description").value.trim(),icon:$("icon").value.trim()||"✨"};
+    const editingId=$("editingId").value;
+    const result=editingId
+      ? await db.from("invitation_options").update(values).eq("id",editingId)
+      : await db.from("invitation_options").insert({...values,sort_order:options.filter(o=>o.category===category).length+1});
+    $("optionStatus").textContent=result.error?result.error.message:(editingId?"Вариант обновлён.":"Вариант добавлен.");
+    if(!result.error){$("editingId").value="";$("label").value="";$("description").value="";$("icon").value="✨";$("addOption").textContent="Добавить вариант";$("cancelEdit").classList.add("hidden");await loadOptions();}
   };
   async function loadSettings() {
     const {data,error}=await db.from("invitation_settings").select("*");
