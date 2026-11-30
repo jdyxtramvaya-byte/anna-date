@@ -43,7 +43,7 @@ p{color:var(--muted);line-height:1.65;margin:0 auto 22px;max-width:440px}.heart{
 <body>
 <div class="floating" id="floating"></div><main><section class="card">
 <div class="eyebrow">личное приглашение</div>
-<div class="step active" id="s0"><div class="heart">♥</div><h1>Анна, у меня к тебе один вопрос…</h1>
+<div class="step active" id="s0"><div class="heart">♥</div><h1>Солнышко, у меня к тебе один вопрос…</h1>
 <p>Я тут подумал, что нам определённо нужно ещё одно свидание. И, желательно, не последнее 😉</p><h2>Пойдёшь со мной?</h2>
 <div class="actions" id="arena"><button class="btn primary" id="yes">Конечно ❤️</button><button class="btn secondary runaway" id="no">Нет 🙃</button></div>
 <div class="toast" id="tease" aria-live="polite"></div><div class="note">P.S. Один из вариантов ответа сегодня очень стеснительный.</div></div>
@@ -60,12 +60,12 @@ p{color:var(--muted);line-height:1.65;margin:0 auto 22px;max-width:440px}.heart{
 <div class="step" id="s4"><div class="progress"><span style="width:100%"></span></div><div class="eyebrow">кажется, всё решено</div><h2>Наши планы ❤️</h2><div class="summary" id="summary"></div><p>Если всё подходит — подтверди. Если захочешь что-то поменять, можно вернуться назад.</p>
 <div class="nav"><button class="btn secondary" data-back="3">Изменить</button><button class="btn primary" id="confirm">Подтверждаю ❤️</button></div></div>
 <div class="step" id="s5"><div class="heart">♥</div><div class="eyebrow">для нас двоих</div><h1 class="final-title">Тогда это свидание — наше ❤️</h1>
-<p>Анна, я не обещаю идеальный сценарий. Но обещаю своё внимание, хорошее настроение и желание сделать этот вечер особенным.</p><p>А самое приятное в этом плане — что рядом будешь ты.</p>
+<p>Родная, я не обещаю идеальный сценарий. Но обещаю своё внимание, хорошее настроение и желание сделать этот вечер особенным.</p><p>А самое приятное в этом плане — что рядом будешь ты.</p>
 <div class="summary" id="finalSummary"></div><button class="btn primary" id="copy">Скопировать наши планы</button><div class="signature">С нетерпением жду встречи. ❤️</div></div>
 </section></main>
 <script>
 const steps=[...document.querySelectorAll('.step')];let place='Сюрприз от тебя',mood='Микс всего',noCount=0;
-const phrases=['Кажется, кнопка не согласна 😏','Анна, ну дай мне шанс!','Она сегодня очень неуловимая 🙈','Может, всё-таки выберешь «Конечно»?','Так, кнопка явно что-то задумала ❤️','Я воспринимаю это как сложный флирт 😄'];
+const phrases=['Кажется, кнопка не согласна 😏','Ну дай мне шанс, солнышко!','Она сегодня очень неуловимая 🙈','Может, всё-таки выберешь «Конечно»?','Так, кнопка явно что-то задумала ❤️','Я воспринимаю это как сложный флирт 😄'];
 function show(n){steps.forEach((s,i)=>s.classList.toggle('active',i===n));window.scrollTo({top:0,behavior:'smooth'});if(n===4)renderSummary();}
 function moveNo(){const b=document.getElementById('no'),arena=document.getElementById('arena'),r=arena.getBoundingClientRect();const maxX=Math.max(0,Math.min(190,r.width-b.offsetWidth)),maxY=45;b.style.position='absolute';b.style.left=(Math.random()*maxX)+'px';b.style.top=(Math.random()*maxY-8)+'px';noCount++;document.getElementById('tease').textContent=phrases[Math.min(noCount-1,phrases.length-1)];b.textContent=noCount>3?'Не поймать 😜':'Нет 🙃';}
 const no=document.getElementById('no');no.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')moveNo()});no.addEventListener('touchstart',e=>{e.preventDefault();moveNo()},{passive:false});no.addEventListener('click',e=>{e.preventDefault();moveNo()});
